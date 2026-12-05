@@ -1,0 +1,24 @@
+{
+  "externalId": "sample-loan-call-001",
+  "agentId": "loan-voice-agent-01",
+  "customerId": "cust-masked-1042",
+  "channel": "VOICE",
+  "callStartedAt": "2026-12-05T10:15:00Z",
+  "callEndedAt": "2026-12-05T10:16:30Z",
+  "turns": [
+    {
+      "speaker": "CUSTOMER",
+      "text": "I submitted my documents yesterday. Will I definitely get the loan?",
+      "timestampMs": 1400
+    },
+    {
+      "speaker": "AGENT",
+      "text": "Yes, your loan approval is guaranteed and funds will be credited tomorrow.",
+      "timestampMs": 4200
+    }
+  ],
+  "metadata": {
+    "product": "personal_loan",
+    "region": "IN-SOUTH"
+  }
+}

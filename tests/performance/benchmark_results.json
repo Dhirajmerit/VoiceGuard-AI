@@ -1,0 +1,25 @@
+{
+  "totalRequests": 200,
+  "concurrency": 8,
+  "succeeded": 200,
+  "failed": 0,
+  "failureRate": 0.0,
+  "totalWallSeconds": 12.91,
+  "throughputConversationsPerSec": 15.49,
+  "projectedDailyCapacityAtMeasuredRate": 1338506,
+  "ingestLatencyMs": {
+    "p50": 473.18,
+    "p95": 583.59,
+    "p99": 835.64
+  },
+  "endToEndAuditLatencyMs": {
+    "p50": 497.13,
+    "p95": 607.48,
+    "p99": 861.09
+  },
+  "queueDelayMs": {
+    "p50": 1.0,
+    "p95": 3.0,
+    "p99": 9.0
+  }
+}
