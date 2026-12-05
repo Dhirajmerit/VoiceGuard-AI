@@ -11,6 +11,20 @@ from pathlib import Path
 import httpx
 
 
+def wait_for_backend(client: httpx.Client, base_url: str, timeout_s: float = 45.0) -> None:
+    """Wait until the Spring Boot backend health endpoint reports ready."""
+    deadline = time.perf_counter() + timeout_s
+    while time.perf_counter() < deadline:
+        try:
+            resp = client.get(f"{base_url}/actuator/health", timeout=2.0)
+            if resp.status_code == 200:
+                return
+        except httpx.HTTPError:
+            pass
+        time.sleep(0.5)
+    raise TimeoutError(f"Backend at {base_url} did not become healthy within {timeout_s}s")
+
+
 def wait_for_audit(client: httpx.Client, base_url: str, conversation_id: str, timeout_s: float = 10.0) -> dict:
     deadline = time.perf_counter() + timeout_s
     while time.perf_counter() < deadline:
@@ -38,6 +52,7 @@ def main() -> None:
     case_results = []
 
     with httpx.Client(timeout=15.0) as client:
+        wait_for_backend(client, args.base_url)
         for item in dataset:
             ext_id = f"{item['id']}-{run_tag}"
             payload = {

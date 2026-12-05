@@ -2,6 +2,22 @@
 
 AI Voice Agent Safety & Invariant Verification Platform (Yubi Engineering Campus Challenge – Problem 4).
 
+## One-Command Execution Routine
+
+Start the full 5-container stack (`postgres`, `rabbitmq`, `ai-engine`, `backend`, `frontend`) and run the end-to-end sample evaluation & invariant suite:
+
+```bash
+docker compose up -d --build && ai-engine/.venv/Scripts/python.exe tests/adversarial/run_adversarial_suite.py --base-url http://localhost:8080
+```
+
+*(On Linux/macOS or if `httpx` is installed globally, replace `ai-engine/.venv/Scripts/python.exe` with `python3` / `python`. Open the Supervisor UI at `http://localhost:3000` or stop with `docker compose down`.)*
+
+On Windows without Docker, run the packaged `dev`-profile evaluation & 200-call benchmark script directly:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tests/run_live_eval_and_benchmark.ps1
+```
+
 ## Repository Structure
 
 ```text
@@ -26,7 +42,7 @@ voiceguard-ai/
 - **Milestone 4:** Python FastAPI `ai-engine` (`GET /health`, `POST /evaluate`) for multi-turn contextual & adversarial detection + Spring Boot `HttpContextualAiEvaluator` with `INV-05` fail-closed handling.
 - **Milestone 5:** React supervisor dashboard (`frontend/`), Docker Compose stack, labeled evaluation dataset (`dataset/evaluation/voiceguard_eval_dataset.json`), adversarial & 200-call benchmark runners (`tests/run_live_eval_and_benchmark.ps1`), and [SUBMISSION.md](SUBMISSION.md).
 
-## Running Tests & Benchmarks
+## Running Automated Test Suites
 
 ```bash
 # Backend unit & integration tests (24 tests)
@@ -37,7 +53,4 @@ cd ai-engine && ./.venv/Scripts/python.exe -m pytest -v
 
 # Frontend production build
 cd frontend && npm run build
-
-# Full Docker Compose stack (PostgreSQL + RabbitMQ + ai-engine + backend + frontend)
-docker compose up --build
 ```
